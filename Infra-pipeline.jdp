@@ -8,5 +8,28 @@ pipeline {
                 git branch: 'main', url: 'https://github.com/YashPatel0/Project-Three-Tier.git'
             }
         }
+        stage('PLAN'){
+            steps{
+                sh'''
+                    cd Infra
+                    terraform init
+                    terraform plan --var-file=VARS/DEV.tfvars
+                '''
+            }
+        }
+        stage('APPROVAL'){
+            steps{
+                input 'Wait for approval'
+            }
+        }
+        stage('APPLY'){
+            steps{
+                sh'''
+                    cd infra
+                    terraform init
+                    terraform apply -auto-approve --var-file=VARS/DEV.tfvars
+                '''
+            }
+        }
     }
 }
