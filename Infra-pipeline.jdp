@@ -1,0 +1,12 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('PULL'){
+            steps{
+                git branch: 'main', url: 'https://github.com/YashPatel0/Project-Three-Tier.git'
+            }
+        }
+    }
+}
